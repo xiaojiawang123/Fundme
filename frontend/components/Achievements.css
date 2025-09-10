@@ -1,0 +1,313 @@
+.achievements-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #ffffff; /* 改为纯白色背景，更接近图片 */
+  min-height: calc(100vh - 80px);
+  margin-top: 80px;
+}
+
+.achievements-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-top: 1rem;
+}
+
+.achievements-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.025em;
+}
+
+.achievements-subtitle {
+  font-size: 1.125rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* 3列网格布局 */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* 卡片样式 - 完全按照图片设计 */
+.achievement-card {
+  background: white;
+  border-radius: 16px; /* 更接近图片的圆角 */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* 更轻柔的阴影 */
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+  border: 1px solid #f1f5f9; /* 更淡的边框 */
+  min-height: 400px;
+  max-width: 100%;
+}
+
+.achievement-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* 稀有度标签 - 按照图片样式 */
+.rarity-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px; /* 更圆润的标签 */
+  font-size: 0.75rem;
+  font-weight: 600;
+  z-index: 10;
+  border: none; /* 移除边框 */
+}
+
+.rarity-badge .rarity-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 0.375rem;
+}
+
+/* 稀有度颜色 - 完全按照图片 */
+.achievement-card.common .rarity-badge {
+  background: #f3f4f6; /* 浅灰色 */
+  color: #6b7280;
+}
+
+.achievement-card.rare .rarity-badge {
+  background: #dbeafe; /* 浅蓝色 */
+  color: #1e40af;
+}
+
+.achievement-card.epic .rarity-badge {
+  background: #e9d5ff; /* 浅紫色 */
+  color: #7c3aed;
+}
+
+.achievement-card.legendary .rarity-badge {
+  background: #fef3c7; /* 浅黄色 */
+  color: #d97706;
+}
+
+/* 成就图标区域 - 按照图片样式 */
+.achievement-icon {
+  height: 140px; /* 图片中图标区域较大 */
+  background: #f8fafc; /* 更淡的背景色 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.icon-image {
+  width: 80px; /* 图片中图标较大 */
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.icon-placeholder {
+  width: 80px;
+  height: 80px;
+  background: #e2e8f0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-icon {
+  width: 40px;
+  height: 40px;
+  color: #94a3b8;
+}
+
+/* 成就内容 - 按照图片布局 */
+.achievement-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 140px);
+}
+
+.achievement-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.achievement-description {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+/* 已获得状态 - 按照图片的绿色按钮 */
+.achievement-earned {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.earned-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: #10b981; /* 图片中的绿色 */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: not-allowed;
+  opacity: 1;
+  transition: all 0.2s ease;
+}
+
+.earned-button:hover {
+  background: #059669;
+}
+
+.earned-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* 进度状态 - 按照图片样式 */
+.achievement-progress {
+  margin-top: auto;
+}
+
+.progress-bar {
+  width: 100%;
+  background: #e5e7eb; /* 图片中的进度条颜色 */
+  border-radius: 9999px;
+  height: 8px; /* 图片中进度条较粗 */
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: #3b82f6; /* 图片中的蓝色进度 */
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.6s ease;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* 铸造NFT按钮 - 按照图片的紫色按钮 */
+.mint-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background: #8b5cf6; /* 图片中的紫色 */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.mint-button:hover {
+  background: #7c3aed;
+}
+
+.mint-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* 加载状态 */
+.achievements-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  margin-top: 80px;
+}
+
+.loading-spinner {
+  width: 3rem;
+  height: 3rem;
+  border: 3px solid #e2e8f0;
+  border-top: 3px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .achievements-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .achievement-card {
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 768px) {
+  .achievements-container {
+    padding: 1rem;
+    margin-top: 70px;
+  }
+  
+  .achievements-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .achievements-title {
+    font-size: 2rem;
+  }
+  
+  .achievement-card {
+    min-height: 360px;
+  }
+  
+  .achievements-loading {
+    margin-top: 70px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .achievements-grid {
+    gap: 2rem;
+  }
+  
+  .achievement-card {
+    min-height: 420px;
+  }
+}
